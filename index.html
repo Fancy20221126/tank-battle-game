@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大会战</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <h1><i class="fas fa-tank"></i> 坦克大会战</h1>
+            <p class="subtitle">控制你的坦克，摧毁所有敌人，生存下来！</p>
+        </header>
+
+        <div class="game-container">
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <div class="stat-label">得分</div>
+                    <div class="stat-value" id="score">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">生命值</div>
+                    <div class="stat-value" id="lives">3</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">关卡</div>
+                    <div class="stat-value" id="level">1</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">敌人剩余</div>
+                    <div class="stat-value" id="enemies">5</div>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <canvas id="gameCanvas" width="800" height="600"></canvas>
+                <div class="controls-info">
+                    <h3><i class="fas fa-gamepad"></i> 控制说明</h3>
+                    <div class="controls-grid">
+                        <div class="control-item">
+                            <span class="key">↑</span>
+                            <span>向前移动</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">↓</span>
+                            <span>向后移动</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">←</span>
+                            <span>向左旋转</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">→</span>
+                            <span>向右旋转</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">空格</span>
+                            <span>发射炮弹</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">P</span>
+                            <span>暂停/继续</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-panel">
+                <button id="startBtn" class="btn btn-start">
+                    <i class="fas fa-play"></i> 开始游戏
+                </button>
+                <button id="pauseBtn" class="btn btn-pause">
+                    <i class="fas fa-pause"></i> 暂停
+                </button>
+                <button id="restartBtn" class="btn btn-restart">
+                    <i class="fas fa-redo"></i> 重新开始
+                </button>
+                <button id="soundBtn" class="btn btn-sound">
+                    <i class="fas fa-volume-up"></i> 音效: 开
+                </button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> 游戏规则</h3>
+            <ul>
+                <li>使用方向键控制坦克移动和旋转</li>
+                <li>按空格键发射炮弹摧毁敌方坦克</li>
+                <li>避免被敌方炮弹击中，每击中一次损失1点生命值</li>
+                <li>摧毁所有敌方坦克即可进入下一关</li>
+                <li>生命值归零游戏结束</li>
+            </ul>
+        </div>
+
+        <footer class="game-footer">
+            <p>坦克大会战 &copy; 2026 | 使用 HTML5 Canvas 和 JavaScript 构建</p>
+            <p class="github-link">
+                <i class="fab fa-github"></i>
+                <a href="https://github.com" target="_blank">GitHub 仓库</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- 游戏脚本 -->
+    <script src="game.js"></script>
+    <script src="tank.js"></script>
+    <script src="enemy.js"></script>
+    <script src="bullet.js"></script>
+    <script src="obstacle.js"></script>
+
+    <!-- 初始化游戏 -->
+    <script>
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('坦克大会战游戏加载完成！');
+        });
+    </script>
+</body>
+</html>
